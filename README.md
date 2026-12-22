@@ -2,6 +2,10 @@
 
 Tandem is a Linux desktop automation system for live, supervised control of an i3/X11 session by an AI model. A planner model breaks work into sub-tasks, an executor model runs a fast look-act-verify loop through a guarded MCP gateway, and the user keeps visibility and control through an overlay, pause-on-input, approvals, logs, and a kill switch.
 
+## How it was made
+
+Tandem is my idea, and I use it on my own Linux desktop. I wanted an AI model to work in my real i3 session while I can watch it and stop it at any time. I decided what it should do, and AI coding agents wrote the code, tests and documentation.
+
 ## What it is
 
 Tandem is built for real desktop work on Linux, not for a headless browser sandbox. It targets i3 on X11 and uses [computer-use-linux](https://github.com/agent-sh/computer-use-linux) (`cul`) as the low-level execution layer for screenshots, AT-SPI inspection, window discovery, and input.
