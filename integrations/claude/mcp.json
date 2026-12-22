@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tandem": {
+      "command": "tandem",
+      "args": ["gw"]
+    }
+  }
+}

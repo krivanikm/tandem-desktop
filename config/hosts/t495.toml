@@ -1,0 +1,5 @@
+[display]
+monitors = [
+  { name = "eDP", x = 0, y = 0, width = 1920, height = 1080 },
+]
+dpi = 96

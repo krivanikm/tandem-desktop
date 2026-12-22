@@ -1,0 +1,12 @@
+{
+  "mcp": {
+    "servers": {
+      "tandem": {
+        "type": "local",
+        "command": ["tandem", "gw"],
+        "codemode": false,
+        "cwd": "~"
+      }
+    }
+  }
+}

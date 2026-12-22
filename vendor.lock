@@ -1,0 +1,4 @@
+version = "0.7.73"
+asset = "computer-use-linux-x86_64-unknown-linux-gnu"
+sha256 = "cd7586b0acde48cc195f57d975927bf00e91790758a38591284710966e6741cc"
+repo = "agent-sh/computer-use-linux"

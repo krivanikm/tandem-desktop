@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.ai-orch/
+vendor/bin/
+.pytest_cache/

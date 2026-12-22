@@ -1,0 +1,45 @@
+[[tasks]]
+id = "weather"
+task = "Vo Firefoxe nájdi počasie v Bratislave."
+done = "Titulok okna Firefoxu obsahuje 'Bratislava'."
+check = '''i3-msg -t get_tree | jq -e '[.. | objects | select(((.window_properties.class? // "") | ascii_downcase) == "firefox") | (.name // "") | select(test("Bratislava"; "i"))] | length > 0' '''
+
+[[tasks]]
+id = "sort-downloads"
+task = "V priečinku ~/Stiahnuté/tandem-bench roztrieď všetky súbory do priečinkov podľa typu: obrázky do Obrazky, dokumenty do Dokumenty, archívy do Archivy, zvuk do Zvuk, video do Video, ostatné do Ine. Nesiahať na iné súbory."
+done = "Všetkých 6 súborov je v priečinkoch Obrazky, Dokumenty, Archivy a Zvuk a v tandem-bench nezostali roztrúsené."
+setup = '''
+set -eu
+d="$HOME/Stiahnuté/tandem-bench"
+rm -rf "$d"
+mkdir -p "$d"
+cd "$d"
+printf 'foto' > foto.jpg
+printf 'sken' > sken.png
+printf 'sprava' > sprava.pdf
+printf 'poznamka' > poznamka.txt
+printf 'balik' > balik.zip
+printf 'piesen' > pesnicka.mp3
+'''
+check = '''
+set -eu
+d="$HOME/Stiahnuté/tandem-bench"
+test -f "$d/Obrazky/foto.jpg"
+test -f "$d/Obrazky/sken.png"
+test -f "$d/Dokumenty/sprava.pdf"
+test -f "$d/Dokumenty/poznamka.txt"
+test -f "$d/Archivy/balik.zip"
+test -f "$d/Zvuk/pesnicka.mp3"
+test ! -e "$d/foto.jpg"
+test ! -e "$d/sken.png"
+test ! -e "$d/sprava.pdf"
+test ! -e "$d/poznamka.txt"
+test ! -e "$d/balik.zip"
+test ! -e "$d/pesnicka.mp3"
+'''
+
+[[tasks]]
+id = "move-window"
+task = "Presuň zamerané okno na workspace 2 a daj ho vedľa terminálu."
+done = "Zamerané okno je na workspace 2 vedľa terminálu."
+check = '''i3-msg -t get_tree | jq -e '([.. | objects | select(.type == "workspace" and .name == "2")] | .[0]) as $ws | ($ws != null) and ([$ws | .. | objects | select(((.window_properties.class? // "") | test("^(kitty|alacritty|xterm|urxvt|foot|wezterm|gnome-terminal|konsole|xfce4-terminal)$"; "i")))] | length > 0) and ([$ws | .. | objects | select(.focused == true and .window_properties? != null)] | length > 0) and ([$ws | .. | objects | select(.window_properties? != null)] | length >= 2)' '''

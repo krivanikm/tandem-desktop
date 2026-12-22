@@ -1,0 +1,51 @@
+[paths]
+state_dir = "~/.local/state/tandem"
+runs_dir = "~/.local/share/tandem/runs"
+cul_bin = "~/.local/share/tandem-desktop/bin/computer-use-linux"
+overlay_socket = "$XDG_RUNTIME_DIR/tandem/overlay.sock"
+
+[guard]
+hidden_wm_classes = ["keepassxc", "1password", "bitwarden", "polkit-gnome-authentication-agent", "pinentry", "ksecretd", "seahorse"]
+hidden_title_patterns = ["keepassxc", "1password", "bitwarden", "authenticate", "overenie totožnosti"]
+blocked_title_patterns = ["instagram", "facebook", "tiktok", "threads\\.net", "\\bx\\.com\\b", "twitter"]
+terminal_wm_classes = ["kitty", "alacritty", "xterm", "urxvt", "foot", "wezterm", "gnome-terminal", "konsole", "xfce4-terminal"]
+denied_tools = ["run_shell", "js", "js_reset", "setup_accessibility", "setup_window_targeting", "reset_portal_session", "complete_interaction", "doctor"]
+approval_ttl_s = 600
+
+[guard.sensitive_patterns]
+send = ["\\bsend\\b", "odosla[tť]", "\\bodo[sš]li", "submit", "post\\b", "publish", "zverejni", "reply all", "forward"]
+pay = ["\\bpay\\b", "zaplati", "platb", "checkout", "buy now", "kúpiť", "kupit", "objedna", "order now", "purchase", "donate"]
+delete = ["\\bdelete\\b", "vymaza", "odstráni", "odstrani", "\\bremove\\b", "\\btrash\\b", "kôš", "empty bin", "\\brm\\s+-", "\\bshred\\b", "\\bmkfs", "\\bdd\\s+if="]
+auth = ["password", "heslo", "sign in", "log in", "login", "prihlási", "prihlasi", "2fa", "one-time code", "otp", "passkey", "authorize", "allow access"]
+system = ["\\bsudo\\b", "\\bpacman\\b", "\\byay\\b", "\\bparu\\b", "\\bsystemctl\\b", "\\bchmod\\b", "\\bchown\\b", "\\bpip install\\b", "\\bnpm i", "install"]
+
+[live]
+pause_wait_s = 30
+auto_resume_ms = 3000
+overlay = true
+post_action_screenshot = true
+
+[exec]
+order = ["codex", "opencode", "claude", "local"]
+max_actions = 150
+max_failures = 3
+
+[exec.codex]
+model = "gpt-6.1-terra"
+effort = "low"
+service_tier = ""
+
+[exec.opencode]
+model = "openai/gpt-6.1-terra"
+variant = "low"
+agent = "terra"
+
+[exec.claude]
+model = "claude-haiku-5-5"
+
+[exec.local]
+base_url = "http://127.0.0.1:8080/v1"
+model = "qwen3-vl-8b"
+
+[display]
+screenshot_max_width = 1920
